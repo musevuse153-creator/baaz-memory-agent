@@ -1,4 +1,6 @@
-# Baaz — competitor-watch agent that remembers
+<p align="center"><img src="logo.webp" alt="Baaz logo" width="220"></p>
+  
+  # Baaz — competitor-watch agent that remembers
 
 Future AGI Hacks · Track 2: Best agent that remembers · Problem 05: Research and knowledge work
 
