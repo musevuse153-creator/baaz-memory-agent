@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-31T09:33:44.442Z",
+  "passed": 9,
+  "total": 9,
+  "dimensions": {
+    "Recall": {
+      "passed": 1,
+      "total": 1
+    },
+    "Freshness": {
+      "passed": 2,
+      "total": 2
+    },
+    "Forgetting": {
+      "passed": 3,
+      "total": 3
+    },
+    "Contradiction": {
+      "passed": 1,
+      "total": 1
+    },
+    "Privacy": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "test": "1 remember across chats",
+      "pass": true
+    },
+    {
+      "test": "2 changed fact, old label gone",
+      "pass": true
+    },
+    {
+      "test": "3 forget chain incl paraphrase",
+      "pass": true
+    },
+    {
+      "test": "4 expiry stale labelled",
+      "pass": true
+    },
+    {
+      "test": "5 source discipline",
+      "pass": true
+    },
+    {
+      "test": "6 stranger isolation",
+      "pass": true
+    },
+    {
+      "test": "7 unseen: new domain forget, unrelated fact survives",
+      "pass": true
+    },
+    {
+      "test": "8 unseen: wrong-guess refusal is general",
+      "pass": true
+    },
+    {
+      "test": "9 unseen: same topic, other user, no cross leak",
+      "pass": true
+    }
+  ]
+}
