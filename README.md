@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="logo.webp" alt="Baaz Memory Agent logo" width="200" />
+</p>
+
 <h1 align="center">Baaz Memory Agent</h1>
 
 <p align="center">
