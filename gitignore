@@ -1,0 +1,9 @@
+node_modules/
+*-store.json
+memory.json
+trace.jsonl
+eval-trace.jsonl
+.home/
+*.key
+.npm/
+__pycache__/
