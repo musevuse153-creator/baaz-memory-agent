@@ -85,5 +85,8 @@ different user got data-not-found on the same topic, forget deleted 1
 record, and an indirect question after forget returned no price. Honest
 note: the first live run failed because the model did not call the save
 tool; that failure is why remember/forget intent is now forced in code.
-Future AGI eval/trace wiring is required for submission and still to
-complete; it is not a bonus.
+Future AGI wiring proof is in `ts/future-agi-proof.ts` (commit f0cd549):
+Omega Memory user scope, automatic memory disabled, dimension eval, trace
+counts and verdicts only. Demo (2:31 judge sequence):
+https://github.com/musevuse153-creator/baaz-memory-agent/releases/tag/demo-v2
+Submission text: `SUBMISSION.md`. Spaces form submitted 1 Jan 2027.
