@@ -36,12 +36,13 @@ store with their recorded date and source attached.
 
 ## Run
 
-Needs Node 22+ and a local Ollama model that calls tools. `BAAZ_MODEL`
-must be set explicitly; the agent fails loudly without it, so a run proves
-a named model, not a silent fallback. On a machine where Ollama already
-has qwen3.5:4b, set `BAAZ_MODEL=qwen3.5:4b`; tool-calling on that model is
-exactly what the live run must prove, since session wiring so far was
-verified against a stand-in server, not a real model.
+Needs Node 22+ and a local Ollama model. `BAAZ_MODEL` must be set
+explicitly; the agent fails loudly without it, so a run proves a named
+model, not a silent fallback. Explicit remember/forget intent executes in
+code before the model is asked (tool-forcing in `ts/llm-agent.ts`), because
+a small local model may answer in prose without calling the save tool;
+memory writes must not depend on model tool choice. The model still
+answers recall questions from store context.
 
 ```bash
 cd ts
@@ -75,6 +76,14 @@ front door; this README top is the submission story.
 
 One submission: the TypeScript Omega agent. Eval by dimension, own tests
 including unseen-style cases, 31 Dec 2026: Recall 1/1, Freshness 2/2,
-Contradiction 1/1, Forgetting 3/3, Privacy 2/2. Python rule proof 12/12. Session wiring verified against a stand-in
-Chat Completions server; live Ollama run is the remaining check. Future AGI
-eval/trace wiring is bonus, after the entry itself is proven.
+Contradiction 1/1, Forgetting 3/3, Privacy 2/2. Python rule proof 12/12.
+
+Live Mac proof, 1 Jan 2027 (13:09–13:11 IST): real Ollama `qwen3.5:4b`
+on an M3 MacBook Air, five steps, all exit 0 — remember saved the record,
+a new session recalled "RivalX price is 499 rupees" from the store, a
+different user got data-not-found on the same topic, forget deleted 1
+record, and an indirect question after forget returned no price. Honest
+note: the first live run failed because the model did not call the save
+tool; that failure is why remember/forget intent is now forced in code.
+Future AGI eval/trace wiring is required for submission and still to
+complete; it is not a bonus.
