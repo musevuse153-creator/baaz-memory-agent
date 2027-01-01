@@ -85,8 +85,15 @@ different user got data-not-found on the same topic, forget deleted 1
 record, and an indirect question after forget returned no price. Honest
 note: the first live run failed because the model did not call the save
 tool; that failure is why remember/forget intent is now forced in code.
-Future AGI wiring proof is in `ts/future-agi-proof.ts` (commit f0cd549):
-Omega Memory user scope, automatic memory disabled, dimension eval, trace
-counts and verdicts only. Demo (2:31 judge sequence):
+Raw Mac output lines are in `mac-proof.txt` (exact copy of
+`~/Desktop/Jarvis/baaz-run/baaz-run-output.txt`, 27 lines, 3213 bytes,
+sha256 5720bd85f1027067befddf8d4bab5ab407954cf5047d7da3f545f673bfb948a5).
+Future AGI wiring: Track 2 requires Omega Memory, which the agent uses
+(`@future-agi/omega-memory` FileMemoryStore in `ts/agent.ts`,
+`@future-agi/omega-core` runAgent in `ts/llm-agent.ts`, automatic memory
+disabled). `ts/future-agi-proof.ts` emits our dimension eval and trace
+counts for the +10 tracing/evals bonus; it is not a Future AGI platform
+Observe screenshot, and no FI_API_KEY/FI_SECRET_KEY tracing is configured
+in this repo, so the bonus is not claimed as guaranteed. Demo (2:31 judge sequence):
 https://github.com/musevuse153-creator/baaz-memory-agent/releases/tag/demo-v2
 Submission text: `SUBMISSION.md`. Spaces form submitted 1 Jan 2027.

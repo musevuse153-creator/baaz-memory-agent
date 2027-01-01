@@ -39,9 +39,14 @@ depend on model tool choice.
   recalled "RivalX price is 499 rupees"; different user got data-not-found on
   the same topic; forget deleted 1 record; indirect question after forget
   returned no price.
-- Future AGI wiring proof: ts/future-agi-proof.ts (commit f0cd549) — Omega
-  Memory user scope, automatic memory disabled, dimension eval, trace counts
-  and verdicts only, never topic names.
+- Raw Mac output: mac-proof.txt (exact 27-line copy, sha256
+  5720bd85f1027067befddf8d4bab5ab407954cf5047d7da3f545f673bfb948a5).
+- Future AGI wiring: Track 2 requires Omega Memory; agent uses
+  @future-agi/omega-memory FileMemoryStore (ts/agent.ts) and
+  @future-agi/omega-core runAgent (ts/llm-agent.ts), automatic memory
+  disabled. ts/future-agi-proof.ts emits dimension eval + trace counts for
+  the +10 bonus; no FI platform Observe screenshot / FI keys in repo, so
+  bonus not claimed as guaranteed.
 - Honest note: the first live run failed because the model did not call the
   save tool; that dated failure is why remember/forget is forced in code.
 
