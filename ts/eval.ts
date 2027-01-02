@@ -20,11 +20,21 @@ check("2 changed fact, old label gone", ctx.includes("1299") && !ctx.includes("9
 await a.remember("judge-a", { content: "The green-logo rival raised charges", tags: ["wati"], source: "user note" });
 await a.forgetTopic("judge-a", "wati");
 ctx = await a.buildContext("judge-a", "competitor price rival charges");
-check("3 forget chain incl paraphrase", !ctx.toLowerCase().includes("wati") && !ctx.includes("green-logo"));
+const chainGone = !ctx.toLowerCase().includes("wati") && !ctx.includes("green-logo");
+// Regex-hostile topics are literal text: forgetting "C++" must not throw,
+// and forgetting "java" must not delete a "javascript" fact.
+await a.remember("judge-a", { content: "I code in C++ daily", tags: ["coding"], source: "user" });
+await a.remember("judge-a", { content: "I code in javascript daily", tags: ["coding"], source: "user" });
+await a.forgetTopic("judge-a", "C++");
+await a.forgetTopic("judge-a", "java");
+ctx = await a.buildContext("judge-a", "code daily");
+check("3 forget chain incl paraphrase", chainGone && !ctx.includes("C++") && ctx.includes("javascript"));
 
 await a.remember("judge-a", { content: "Offer Rs 499", tags: ["offer"], source: "user", expiry: "2020-01-01" });
+const recalled = await a.recall("judge-a", "offer");
 ctx = await a.buildContext("judge-a", "offer");
-check("4 expiry stale labelled", ctx.includes("STALE"));
+check("4 expiry stale labelled, kept out of context",
+  recalled.some((f) => f.includes("STALE")) && !ctx.includes("499"));
 
 check("5 source discipline",
   a.researchClaim("price dropped").includes("Data not found") &&
