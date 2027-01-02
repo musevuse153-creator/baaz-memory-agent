@@ -2,7 +2,10 @@
 
 Team: Baaz (solo) · Track 2: Best agent that remembers ($500)
 Problem 05: Research and knowledge work
-Deadline: 7 Jan 2027, 11:59 PM IST
+Deadline: conflicting official wordings — the Future AGI guide says
+7 Jan 2027, 11:59 PM IST, while the Spaces dashboard showed
+15 Jan 2027, 11:59 PM IST (editable until then). Treat the dashboard
+date as final proof; do not rely on either without re-checking it.
 Repo: https://github.com/musevuse153-creator/baaz-memory-agent
 Demo: https://github.com/musevuse153-creator/baaz-memory-agent/releases/download/demo-v2/demo-v2.mp4
 Release page: https://github.com/musevuse153-creator/baaz-memory-agent/releases/tag/demo-v2
@@ -32,8 +35,10 @@ may answer in prose without calling the save tool — memory writes must not
 depend on model tool choice.
 
 ## Proof
-- Eval by dimension, 31 Dec 2026 / 1 Jan 2027: Recall 1/1, Freshness 2/2,
-  Contradiction 1/1, Forgetting 3/3, Privacy 2/2 (9/9). Python rule proof 12/12.
+- Eval by dimension, fresh run 2 Jan 2027 from a clean clone
+  (ts/eval-results.json): Recall 1/1, Freshness 2/2, Contradiction 1/1,
+  Forgetting 3/3, Privacy 2/2 (9/9). Python proof: test_memory 8/8,
+  evals 12/12.
 - Live Mac proof, 1 Jan 2027 13:09–13:11 IST, real Ollama qwen3.5:4b on M3
   MacBook Air, five steps all exit 0: remember saved the record; new session
   recalled "RivalX price is 499 rupees"; different user got data-not-found on
